@@ -11,8 +11,11 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use LogicException;
+use Pharaonic\Laravel\DeepReplicate\Concerns\CanFetchEagerly;
+use Pharaonic\Laravel\DeepReplicate\Contracts\RelationHandler;
 use Pharaonic\Laravel\DeepReplicate\Engine\Graph;
 use Pharaonic\Laravel\DeepReplicate\Engine\GraphNode;
+use Pharaonic\Laravel\DeepReplicate\Engine\Messages;
 use Pharaonic\Laravel\DeepReplicate\Engine\PivotLink;
 use Pharaonic\Laravel\DeepReplicate\Engine\PivotTarget;
 
@@ -27,7 +30,7 @@ use Pharaonic\Laravel\DeepReplicate\Engine\PivotTarget;
  */
 final class BelongsToManyHandler implements RelationHandler
 {
-    use EagerFetching;
+    use CanFetchEagerly;
 
     /** @var array<string, list<string>> */
     private array $columns = [];
@@ -127,7 +130,7 @@ final class BelongsToManyHandler implements RelationHandler
     private function pivotClass(string $class, string $path): string
     {
         if (! is_a($class, Pivot::class, true)) {
-            throw new LogicException("The pivot class [{$class}] of path [{$path}] does not extend ".Pivot::class.'.');
+            throw new LogicException(Messages::get('pivot_class', ['class' => $class, 'path' => $path, 'pivot' => Pivot::class]));
         }
 
         return $class;

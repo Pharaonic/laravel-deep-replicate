@@ -7,6 +7,7 @@ namespace Pharaonic\Laravel\DeepReplicate;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 use Pharaonic\Laravel\DeepReplicate\Engine\Definition;
+use Pharaonic\Laravel\DeepReplicate\Engine\Messages;
 use Pharaonic\Laravel\DeepReplicate\Engine\ReplicationEngine;
 use Pharaonic\Laravel\DeepReplicate\Engine\RuleTree;
 use Pharaonic\Laravel\DeepReplicate\Engine\Strategy;
@@ -450,19 +451,19 @@ final class ReplicationBuilder
         $defaults = $hook->invoke($this->source);
 
         if (! is_array($defaults)) {
-            throw new InvalidArgumentException('deepReplicationDefaults() of ['.get_class($this->source).'] must return an array.');
+            throw new InvalidArgumentException(Messages::get('defaults_not_array', ['model' => get_class($this->source)]));
         }
 
         $paths = [];
         $configured = $defaults['paths'] ?? [];
 
         if (! is_array($configured)) {
-            throw new InvalidArgumentException('deepReplicationDefaults() paths must be an array.');
+            throw new InvalidArgumentException(Messages::get('defaults_paths_not_array'));
         }
 
         foreach ($configured as $path => $settings) {
             if (! is_string($path) || ! is_array($settings)) {
-                throw new InvalidArgumentException('deepReplicationDefaults() paths must map relation paths to arrays of settings.');
+                throw new InvalidArgumentException(Messages::get('defaults_paths_invalid'));
             }
 
             $paths[RuleTree::assertPath($path)] = RelationRule::fromDefaults($settings, "paths.{$path}");
@@ -519,7 +520,7 @@ final class ReplicationBuilder
     private function positive(string $method, int $value): int
     {
         if ($value < 1) {
-            throw new InvalidArgumentException("{$method}() expects a positive integer, {$value} given.");
+            throw new InvalidArgumentException(Messages::get('positive_integer', ['method' => $method, 'value' => $value]));
         }
 
         return $value;

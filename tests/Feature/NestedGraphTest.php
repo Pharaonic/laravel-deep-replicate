@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\DeepReplicate\Tests\Feature;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\ConflictingIdentityStrategyException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\ConflictingNodeConfigurationException;
@@ -191,6 +194,29 @@ class NestedGraphTest extends TestCase
 
         $this->assertStringContainsString('strict_team_id', $exception->getMessage());
         $this->assertNotNull($exception->getPrevious());
+        $this->assertSame($before, $this->counts());
+    }
+
+    /**
+     * A copied value that imitates a NOT NULL error must not turn another
+     * failure into a foreign key cycle: the duplicate e-mail below appears in
+     * the exception message (with the SQL and its bindings), the deferred
+     * column name too, but the driver reports a unique violation.
+     */
+    public function test_a_value_imitating_a_not_null_error_does_not_fake_a_foreign_key_cycle(): void
+    {
+        $email = "column 'current_team_id' cannot be null; not null constraint failed: users.current_team_id";
+        $user = User::create(['name' => 'Owner', 'email' => $email]);
+        $team = Team::create(['owner_id' => $user->id, 'name' => 'Core']);
+        $user->update(['current_team_id' => $team->id]);
+        $before = $this->counts();
+
+        $exception = $this->assertThrown(QueryException::class, function () use ($user) {
+            DeepReplicate::for($user->fresh())->copy('currentTeam', 'currentTeam.owner')->replicate();
+        });
+
+        $this->assertNotInstanceOf(UnresolvableForeignKeyCycleException::class, $exception);
+        $this->assertStringContainsString('current_team_id', $exception->getMessage());
         $this->assertSame($before, $this->counts());
     }
 

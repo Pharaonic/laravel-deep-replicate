@@ -56,7 +56,7 @@ final class PivotReplicator
             foreach ($definition->pivotTransforms[$target->path] ?? [] as $transform) {
                 $attributes = $this->attributes(
                     $transform($attributes, $link->sourcePivot, $context($target->path, $link->related->depth)),
-                    "A transformPivot() callback for path [{$target->path}] must return an array keyed by column name."
+                    $target->path
                 );
 
                 foreach ($target->managedColumns() as $column) {
@@ -104,7 +104,7 @@ final class PivotReplicator
         $relation = $this->resolver->resolve($parent, $target->relationName, $target->path);
 
         if (! $relation instanceof BelongsToMany) {
-            throw InvalidRelationshipPathException::notARelation(get_class($parent), $target->path, 'the relation is no longer a many-to-many relation on the copy');
+            throw InvalidRelationshipPathException::notARelation(get_class($parent), $target->path, Messages::get('reason_not_many_to_many'));
         }
 
         $pivot = $relation->newPivot($attributes, false);
@@ -131,17 +131,17 @@ final class PivotReplicator
     /**
      * @return array<string, mixed>
      */
-    private function attributes(mixed $value, string $message): array
+    private function attributes(mixed $value, string $path): array
     {
         if (! is_array($value)) {
-            throw new UnexpectedValueException($message);
+            throw new UnexpectedValueException(Messages::get('transform_pivot_result', ['path' => $path]));
         }
 
         $attributes = [];
 
         foreach ($value as $column => $item) {
             if (! is_string($column)) {
-                throw new UnexpectedValueException($message);
+                throw new UnexpectedValueException(Messages::get('transform_pivot_result', ['path' => $path]));
             }
 
             $attributes[$column] = $item;

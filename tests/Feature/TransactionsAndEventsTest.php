@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\DeepReplicate\Tests\Feature;
 
 use Illuminate\Database\Connection;
@@ -350,5 +352,47 @@ class TransactionsAndEventsTest extends TestCase
         });
 
         $this->assertSame($before, $this->counts());
+    }
+
+    /**
+     * Another session changes a source record after the operation read it.
+     * The package never writes or locks a source record, so engines with
+     * snapshot isolation (MariaDB 11.6+, error 1020 "Record has changed
+     * since last read") have nothing to reject: the copy keeps the values
+     * the operation read.
+     */
+    public function test_a_concurrent_change_to_a_source_record_does_not_abort_the_replication(): void
+    {
+        if (DB::connection()->getDriverName() === 'sqlite') {
+            $this->markTestSkipped('A second session needs a server database.');
+        }
+
+        $this->app['config']->set('database.connections.concurrent', $this->app['config']->get('database.connections.testing'));
+
+        $order = $this->seedOrder();
+        $item = $order->items()->orderBy('id')->firstOrFail();
+        $number = $order->number;
+        $changed = false;
+
+        try {
+            $result = DeepReplicate::for($order)->copy('items')->beforeModel(function () use ($order, $item, &$changed) {
+                if ($changed) {
+                    return;
+                }
+
+                $changed = true;
+                $concurrent = DB::connection('concurrent');
+                $concurrent->table('orders')->where('id', $order->id)->update(['number' => 'changed']);
+                $concurrent->table('order_items')->where('id', $item->id)->update(['title' => 'Changed elsewhere']);
+            })->replicate();
+        } finally {
+            DB::purge('concurrent');
+        }
+
+        $this->assertTrue($changed);
+        $this->assertSame(3, $result->stats()->copiedModels());
+        $this->assertSame($number, $result->model()->number);
+        $this->assertSame(['Desk', 'Lamp'], $result->model()->items()->orderBy('title')->pluck('title')->all());
+        $this->assertSame('Changed elsewhere', $item->fresh()->title);
     }
 }

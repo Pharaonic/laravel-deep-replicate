@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use LogicException;
+use Pharaonic\Laravel\DeepReplicate\Contracts\RelationHandler;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\CrossConnectionReplicationException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\IncompatibleRelationOptionsException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\MissingLoadedRelationException;
@@ -20,7 +21,6 @@ use Pharaonic\Laravel\DeepReplicate\Exceptions\UnsupportedReuseException;
 use Pharaonic\Laravel\DeepReplicate\PlanningWarning;
 use Pharaonic\Laravel\DeepReplicate\Relations\BelongsToManyHandler;
 use Pharaonic\Laravel\DeepReplicate\Relations\Handlers;
-use Pharaonic\Laravel\DeepReplicate\Relations\RelationHandler;
 
 /**
  * Stage A: validates the selection and reads the graph, without any write.
@@ -287,7 +287,7 @@ final class GraphPlanner
         });
 
         if ($relation === null) {
-            throw new LogicException('Relation::noConstraints() did not run the callback.');
+            throw new LogicException(Messages::get('no_constraints'));
         }
 
         return $relation;

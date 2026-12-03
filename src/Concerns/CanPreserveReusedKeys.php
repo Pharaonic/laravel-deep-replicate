@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Laravel\DeepReplicate\Relations;
+namespace Pharaonic\Laravel\DeepReplicate\Concerns;
 
 use Pharaonic\Laravel\DeepReplicate\Engine\GraphNode;
 
 /**
  * @internal
  */
-trait PreservesReusedKeys
+trait CanPreserveReusedKeys
 {
     /**
      * The foreign key value a reused target keeps: the parent's own stored

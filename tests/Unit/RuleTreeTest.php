@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\DeepReplicate\Engine\RuleTree;
 use Pharaonic\Laravel\DeepReplicate\Engine\Strategy;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\ConflictingRelationshipRuleException;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\DeepReplicate\PlanningWarning;
 use Pharaonic\Laravel\DeepReplicate\ReplicationPlan;
 use Pharaonic\Laravel\DeepReplicate\ReplicationStats;

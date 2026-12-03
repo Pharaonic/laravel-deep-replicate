@@ -1,7 +1,6 @@
 - Getting Started
   - [Overview](#overview)
   - [Installation](#installation)
-  - [Compatibility](#compatibility)
 - Usage
   - [Basic Usage](#basic-usage)
   - [Relationships](#relationships)
@@ -14,8 +13,11 @@
   - [Dry Run and Results](#dry-run-and-results)
 - API Reference
   - [API Reference](#api-reference)
+  - [Compatibility](#compatibility)
 - Examples
   - [Use Cases](#examples)
   - [Troubleshooting](#troubleshooting)
 - Community
   - [Contributors](#contributors)
+- Upgrades
+  - [Upgrade Guide](#upgrade-guide)

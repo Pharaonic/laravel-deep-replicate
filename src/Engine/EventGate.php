@@ -21,7 +21,7 @@ final class EventGate
      * @param  callable(): T  $callback
      * @return T
      */
-    public static function quietly(bool $quiet, callable $callback)
+    public static function quietly(bool $quiet, callable $callback): mixed
     {
         if (! $quiet) {
             return $callback();

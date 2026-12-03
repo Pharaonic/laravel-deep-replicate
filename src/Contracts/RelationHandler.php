@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Laravel\DeepReplicate\Relations;
+namespace Pharaonic\Laravel\DeepReplicate\Contracts;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;

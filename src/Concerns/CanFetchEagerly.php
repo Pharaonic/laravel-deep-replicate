@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Laravel\DeepReplicate\Relations;
+namespace Pharaonic\Laravel\DeepReplicate\Concerns;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
  *
  * @internal
  */
-trait EagerFetching
+trait CanFetchEagerly
 {
     /**
      * @param  Relation<Model, Model, mixed>  $relation

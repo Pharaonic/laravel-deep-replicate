@@ -7,6 +7,8 @@ namespace Pharaonic\Laravel\DeepReplicate\Relations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Pharaonic\Laravel\DeepReplicate\Concerns\CanPreserveReusedKeys;
+use Pharaonic\Laravel\DeepReplicate\Contracts\RelationHandler;
 use Pharaonic\Laravel\DeepReplicate\Engine\Graph;
 use Pharaonic\Laravel\DeepReplicate\Engine\GraphNode;
 use Pharaonic\Laravel\DeepReplicate\Engine\LinkAssignment;
@@ -21,7 +23,7 @@ use Pharaonic\Laravel\DeepReplicate\Exceptions\InvalidRelationshipPathException;
  */
 final class MorphToHandler implements RelationHandler
 {
-    use PreservesReusedKeys;
+    use CanPreserveReusedKeys;
 
     /**
      * @param  Relation<Model, Model, mixed>  $relation

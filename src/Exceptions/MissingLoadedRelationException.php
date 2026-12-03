@@ -8,9 +8,6 @@ final class MissingLoadedRelationException extends DeepReplicationException
 {
     public static function for(string $modelClass, string $path): self
     {
-        return new self(
-            "Relation path [{$path}] uses usingLoaded(), but a [{$modelClass}] source model does not have that relation loaded. "
-            .'Load it on every source model first; it is never loaded implicitly.'
-        );
+        return new self(self::message('missing_loaded_relation', ['path' => $path, 'model' => $modelClass]));
     }
 }

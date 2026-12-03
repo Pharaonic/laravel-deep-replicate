@@ -8,8 +8,6 @@ final class ConflictingRelationshipRuleException extends DeepReplicationExceptio
 {
     public static function for(string $path, string $first, string $second): self
     {
-        return new self(
-            "Relation path [{$path}] is selected as both \"{$first}\" and \"{$second}\". A path takes exactly one strategy."
-        );
+        return new self(self::message('conflicting_relationship_rule', ['path' => $path, 'first' => $first, 'second' => $second]));
     }
 }

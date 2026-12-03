@@ -2,6 +2,28 @@
 
 All notable changes to this project are documented here.
 
+## 8.1.0 - Unreleased
+
+### Added
+
+- English and Arabic translations of every package message under the `deep-replicate` namespace, following the application's locale, publishable with the `pharaonic`, `laravel-deep-replicate`, `pharaonic-translations` and `deep-replicate-translations` tags.
+- An upgrade guide in the documentation.
+
+### Fixed
+
+- A failed insert is reported as `UnresolvableForeignKeyCycleException` only when the driver itself reports a NOT NULL violation of a deferred cycle column (SQLSTATE and driver code, column matched in the driver text). It no longer reads the exception message, whose SQL bindings could contain the same words and turn another failure, such as a unique violation, into a misleading cycle error.
+
+### Changed
+
+- Exception messages are resolved through Laravel's translator when they are thrown; the English text is unchanged.
+- Internal relation-handler traits and interface moved to `Concerns\` and `Contracts\`; both remain internal.
+- Every test file declares strict types, and CI runs the staged build with the suite on SQLite, MySQL 8.0, MariaDB 11 and PostgreSQL 16 inside one fail-fast matrix and a final quality gate.
+
+### Compatibility
+
+- No public API change. Code that compares exception messages now sees Arabic text when the application locale is `ar`.
+- MariaDB 11.6+ (snapshot isolation) is covered: the package never writes or locks a source record, so a concurrent change to one does not abort a replication (regression test added).
+
 ## 8.0.0 - 2026-11-12
 
 ### Compatibility

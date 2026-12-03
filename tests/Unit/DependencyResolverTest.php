@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Eloquent\Model;
 use Pharaonic\Laravel\DeepReplicate\Engine\DependencyResolver;
 use Pharaonic\Laravel\DeepReplicate\Engine\GraphNode;

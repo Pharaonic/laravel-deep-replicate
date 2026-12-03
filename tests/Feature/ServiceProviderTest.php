@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\DeepReplicate\DeepReplicateServiceProvider;
 use Pharaonic\Laravel\DeepReplicate\DeepReplicator;
 use Pharaonic\Laravel\DeepReplicate\Facades\DeepReplicate;

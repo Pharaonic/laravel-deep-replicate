@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -325,4 +327,45 @@ test('records visible inside the transaction are rolled back on failure', functi
     });
 
     expect($this->counts())->toBe($before);
+});
+
+/*
+ * Another session changes a source record after the operation read it.
+ * The package never writes or locks a source record, so engines with
+ * snapshot isolation (MariaDB 11.6+, error 1020 "Record has changed
+ * since last read") have nothing to reject: the copy keeps the values
+ * the operation read.
+ */
+test('a concurrent change to a source record does not abort the replication', function () {
+    if (DB::connection()->getDriverName() === 'sqlite') {
+        $this->markTestSkipped('A second session needs a server database.');
+    }
+
+    $this->app['config']->set('database.connections.concurrent', $this->app['config']->get('database.connections.testing'));
+
+    $order = $this->seedOrder();
+    $item = $order->items()->orderBy('id')->firstOrFail();
+    $number = $order->number;
+    $changed = false;
+
+    try {
+        $result = DeepReplicate::for($order)->copy('items')->beforeModel(function () use ($order, $item, &$changed) {
+            if ($changed) {
+                return;
+            }
+
+            $changed = true;
+            $concurrent = DB::connection('concurrent');
+            $concurrent->table('orders')->where('id', $order->id)->update(['number' => 'changed']);
+            $concurrent->table('order_items')->where('id', $item->id)->update(['title' => 'Changed elsewhere']);
+        })->replicate();
+    } finally {
+        DB::purge('concurrent');
+    }
+
+    expect($changed)->toBeTrue();
+    expect($result->stats()->copiedModels())->toBe(3);
+    expect($result->model()->number)->toBe($number);
+    expect($result->model()->items()->orderBy('title')->pluck('title')->all())->toBe(['Desk', 'Lamp']);
+    expect($item->fresh()->title)->toBe('Changed elsewhere');
 });

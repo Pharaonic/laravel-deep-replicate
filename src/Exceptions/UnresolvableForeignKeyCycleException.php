@@ -13,12 +13,8 @@ final class UnresolvableForeignKeyCycleException extends DeepReplicationExceptio
      */
     public static function for(string $modelClass, ?string $path, array $columns, ?Throwable $previous = null): self
     {
-        $list = implode(', ', $columns);
-
         return new self(
-            "The selected graph has a foreign key cycle through [{$modelClass}] at ".self::at($path)
-            .". Breaking it needs [{$list}] to be inserted as NULL and updated afterwards, but the database rejected the NULL value. "
-            .'Make one column of the cycle nullable, or do not select both directions of the cycle.',
+            self::message('foreign_key_cycle', ['model' => $modelClass, 'at' => self::at($path), 'columns' => implode(', ', $columns)]),
             0,
             $previous
         );

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Facades\DB;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\ReplicationLimitExceededException;
 use Pharaonic\Laravel\DeepReplicate\Facades\DeepReplicate;

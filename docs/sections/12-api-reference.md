@@ -47,7 +47,7 @@
 
 ### Exceptions
 
-Every exception extends `Exceptions\DeepReplicationException`, which extends `RuntimeException`.
+Every exception extends `Exceptions\DeepReplicationException`, which extends `RuntimeException`. Messages are translated through `deep-replicate::messages` in the current locale (English and Arabic ship with the package); see [Installation](#installation) to override them.
 
 | Exception | Thrown when |
 | --- | --- |

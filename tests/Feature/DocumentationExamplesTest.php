@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Str;
 use Pharaonic\Laravel\DeepReplicate\Facades\DeepReplicate;
 use Pharaonic\Laravel\DeepReplicate\RelationRule;

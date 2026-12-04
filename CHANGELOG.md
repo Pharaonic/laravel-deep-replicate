@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 9.1.1 - Unreleased
+
+### Fixed
+
+- The troubleshooting guide no longer says `afterCommit` never runs in tests using `RefreshDatabase`: the test's transaction does not count, so the callback runs when the replication commits; only a callback registered inside a transaction the test opens is dropped on Laravel 9. It suggests `DatabaseMigrations` only, because early Laravel 9 releases have no `DatabaseTruncation`.
+
 ## 9.1.0 - 2026-12-04
 
 ### Added

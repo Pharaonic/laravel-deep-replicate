@@ -6,6 +6,7 @@ namespace Pharaonic\Laravel\DeepReplicate\Tests;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -31,13 +32,16 @@ abstract class TestCase extends Orchestra
     {
         parent::setUp();
 
-        if (DB::connection()->getDriverName() !== 'sqlite') {
-            // A server database outlives the process: start from an empty
-            // schema even when an earlier run was interrupted.
-            Schema::dropAllTables();
-        }
+        // A test using RefreshDatabase migrates in its own transaction flow.
+        if (! in_array(RefreshDatabase::class, class_uses_recursive(static::class), true)) {
+            if (DB::connection()->getDriverName() !== 'sqlite') {
+                // A server database outlives the process: start from an empty
+                // schema even when an earlier run was interrupted.
+                Schema::dropAllTables();
+            }
 
-        $this->loadMigrationsFrom(__DIR__.'/Fixtures/Migrations');
+            $this->loadMigrationsFrom(__DIR__.'/Fixtures/Migrations');
+        }
 
         Order::$defaults = null;
         ItemTag::$events = [];

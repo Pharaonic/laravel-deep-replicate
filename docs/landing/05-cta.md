@@ -9,4 +9,4 @@ buttons:
     icon: arrow-right
 ---
 
-Read the full documentation for relation strategies, nested graphs, pivots, attribute rules, loaded relations, lifecycle callbacks, transactions, dry runs, limits and troubleshooting.
+Read the full documentation for relation strategies, nested graphs, pivots, attribute rules, loaded relations, lifecycle callbacks, transactions, dry runs, limits, Laravel Boost and troubleshooting.

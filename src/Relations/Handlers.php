@@ -6,6 +6,7 @@ namespace Pharaonic\Laravel\DeepReplicate\Relations;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Pharaonic\Laravel\DeepReplicate\Contracts\RelationHandler;
 
 /**
  * The handler registry of one operation.

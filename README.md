@@ -19,7 +19,7 @@
 composer require pharaonic/laravel-deep-replicate
 ```
 
-The service provider and the `DeepReplicate` facade are registered automatically. There is nothing to publish or migrate.
+The service provider and the `DeepReplicate` facade are registered automatically. There is no configuration or migration; the English and Arabic messages can be published with `php artisan vendor:publish --tag=deep-replicate-translations`.
 
 ## Usage
 
@@ -57,7 +57,7 @@ Laravel's own `replicate()` is untouched. At least one relation must always be s
 
 ## Documentation
 
-Full documentation: [Deep Replicate Documentation](https://pharaonic.dev/packages/laravel/deep-replicate).
+Full documentation: [Laravel Deep Replicate Documentation](https://pharaonic.dev/packages/laravel/deep-replicate).
 
 ## Support & Security
 

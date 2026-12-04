@@ -30,7 +30,7 @@ final class UniqueIds
     public static function generate(object $model): mixed
     {
         if (! method_exists($model, 'newUniqueId')) {
-            throw new LogicException(get_class($model).' has no newUniqueId() method.');
+            throw new LogicException(Messages::get('unique_id_missing', ['model' => get_class($model)]));
         }
 
         return $model->newUniqueId();

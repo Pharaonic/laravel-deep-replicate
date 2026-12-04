@@ -20,4 +20,4 @@ Every Laravel major has its own release line with the same package API. Versions
 | `afterCommit` inside your own transaction | Throws `AfterCommitUnavailableException` before writing. | Waits for your outermost commit. |
 | Native UUID and ULID keys | Laravel 6 has no `HasUuids`; register a generator or define `uniqueIds()` and `newUniqueId()` yourself. | `HasUuids` and `HasUlids` (9.30+) are used automatically. |
 
-The databases tested are SQLite with foreign keys enforced and, in CI, MySQL and PostgreSQL.
+The databases tested are SQLite with foreign keys enforced and, in CI, MySQL 8.0, MariaDB 11 and PostgreSQL 16, with lowest and highest dependencies.

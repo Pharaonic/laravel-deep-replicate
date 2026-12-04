@@ -8,17 +8,20 @@ final class ConflictingNodeConfigurationException extends DeepReplicationExcepti
 {
     public static function configuration(string $modelClass, string $firstPath, string $secondPath): self
     {
-        return new self(
-            "The same [{$modelClass}] record is copied through ".self::at($firstPath).' and '.self::at($secondPath)
-            .' with different attribute configurations. It is copied once, so its configuration must be identical or set on one path only.'
-        );
+        return new self(self::message('conflicting_node_configuration', [
+            'model' => $modelClass,
+            'first_at' => self::at($firstPath),
+            'second_at' => self::at($secondPath),
+        ]));
     }
 
     public static function link(string $modelClass, string $column, string $firstPath, string $secondPath): self
     {
-        return new self(
-            "The [{$modelClass}] copy would receive two different values for its linking column [{$column}] through "
-            .self::at($firstPath).' and '.self::at($secondPath).'. Select only one of these relations.'
-        );
+        return new self(self::message('conflicting_node_link', [
+            'model' => $modelClass,
+            'column' => $column,
+            'first_at' => self::at($firstPath),
+            'second_at' => self::at($secondPath),
+        ]));
     }
 }

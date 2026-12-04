@@ -8,9 +8,12 @@ final class ConflictingIdentityStrategyException extends DeepReplicationExceptio
 {
     public static function for(string $modelClass, string $firstPath, string $first, string $secondPath, string $second): self
     {
-        return new self(
-            "The same [{$modelClass}] record is reached as \"{$first}\" through ".self::at($firstPath)
-            ." and as \"{$second}\" through ".self::at($secondPath).'. One record is either copied or reused within an operation, never both.'
-        );
+        return new self(self::message('conflicting_identity_strategy', [
+            'model' => $modelClass,
+            'first' => $first,
+            'first_at' => self::at($firstPath),
+            'second' => $second,
+            'second_at' => self::at($secondPath),
+        ]));
     }
 }

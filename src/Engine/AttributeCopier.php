@@ -82,7 +82,7 @@ final class AttributeCopier
             $after = $transform($before, $source, $context);
 
             if (! is_array($after) || array_filter(array_keys($after), 'is_string') !== array_keys($after)) {
-                throw new UnexpectedValueException('A transform() callback for '.($path === null ? 'the root model' : "path [{$path}]").' must return an array keyed by attribute name.');
+                throw new UnexpectedValueException(Messages::get('transform_result', ['at' => Messages::at($path)]));
             }
 
             foreach ($protected as $column) {

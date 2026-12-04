@@ -9,6 +9,8 @@ badges:
     color: purple
   - label: "{package.downloadsShort}+ downloads"
     color: blue
+  - label: AI Ready · Laravel Boost
+    color: violet
 eyebrow: "{package.name}"
 title: Copy the whole graph
 highlight: not just the model
@@ -27,4 +29,4 @@ labels:
   copied: Copied!
 ---
 
-Deep Replicate turns Eloquent's one-model `replicate()` into a full graph copy. You choose which relations are copied, reused or skipped, and the package inserts the new records, rewrites their keys, recreates the pivot rows, and commits it all in one transaction.
+Deep Replicate turns Eloquent's one-model `replicate()` into a full graph copy. You choose which relations are copied, reused or skipped, and the package inserts the new records, rewrites their keys, recreates the pivot rows, and commits it all in one transaction. It is AI ready: `php artisan boost:install` teaches your coding agent the whole package through Laravel Boost.

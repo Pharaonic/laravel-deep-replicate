@@ -2,6 +2,7 @@
 - Laravel Package {color=blue}
 - {release.label} {color=green}
 - {package.license} License {color=purple}
+- AI Ready {color=violet}
 :::
 
 # Deep Replicate
@@ -26,6 +27,13 @@ Every pivot row is recreated with all its columns, custom pivot models and polym
 
 ### Inspect first {icon="eye"}
 A read-only dry run reports the graph, counts and warnings without writing or firing events.
+
+### AI Ready {icon="bot"}
+Laravel Boost guideline and skill included, so php artisan boost:install teaches your coding agent the package.
+:::
+
+:::success AI Ready
+Deep Replicate ships Laravel Boost resources: a guideline loaded in every session and a `deep-replicate-development` skill loaded when your agent duplicates models. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI write correct replication code. See [AI Ready](#ai-ready).
 :::
 
 :::info Quick Tip

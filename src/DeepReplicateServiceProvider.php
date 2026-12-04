@@ -16,11 +16,11 @@ final class DeepReplicateServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', Messages::NAMESPACE);
+        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', Messages::TRANSLATION_NAMESPACE);
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__.'/../resources/lang' => lang_path('vendor/'.Messages::NAMESPACE),
+                __DIR__.'/../resources/lang' => lang_path('vendor/'.Messages::TRANSLATION_NAMESPACE),
             ], ['pharaonic', 'laravel-deep-replicate', 'pharaonic-translations', 'deep-replicate-translations']);
         }
     }

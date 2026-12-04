@@ -30,6 +30,10 @@ No. A deep replication always needs at least one relation selected as copy or re
 
 They are never changed automatically. Give them a value with `generate()`, `with()` or `transform()`; otherwise the database rejects the duplicate and nothing is kept.
 
+## Is {package.name} AI ready?
+
+Yes. It ships a Laravel Boost guideline and a `deep-replicate-development` skill. Run `php artisan boost:install` in an application that uses Laravel Boost, and your coding agent (Claude Code, Cursor, Codex, Copilot…) learns the package's strategies, rules and API.
+
 ## Is {package.name} free to use?
 
 Yes. {package.name} is open source under the {package.license} license, so you can use it in personal and commercial projects.

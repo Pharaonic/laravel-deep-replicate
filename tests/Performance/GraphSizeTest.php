@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Facades\DB;
 use Pharaonic\Laravel\DeepReplicate\Facades\DeepReplicate;
 use Pharaonic\Laravel\DeepReplicate\Tests\Fixtures\Models\Customer;

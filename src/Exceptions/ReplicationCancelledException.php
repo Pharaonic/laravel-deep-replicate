@@ -8,9 +8,6 @@ final class ReplicationCancelledException extends DeepReplicationException
 {
     public static function for(string $modelClass, ?string $path): self
     {
-        return new self(
-            "A model event listener cancelled the insert of the [{$modelClass}] copy at ".self::at($path)
-            .'. The whole replication was rolled back, because a partial copy is never kept.'
-        );
+        return new self(self::message('replication_cancelled', ['model' => $modelClass, 'at' => self::at($path)]));
     }
 }

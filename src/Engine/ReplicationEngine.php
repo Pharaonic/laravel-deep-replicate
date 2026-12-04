@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
+use PDOException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\AfterCommitUnavailableException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\CrossConnectionReplicationException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\ProtectedRelationshipAttributeException;
@@ -253,23 +254,61 @@ final class ReplicationEngine
     }
 
     /**
+     * Whether the database refused NULL in one of the deferred columns.
+     *
+     * Classified from the driver's error (SQLSTATE, driver code and driver
+     * text), never from the exception message: Laravel appends the SQL and
+     * its bindings there, so a copied value could imitate the driver text.
+     * The column is matched only where each driver names it, at the start of
+     * its own text.
+     *
      * @param  list<string>  $columns
      */
     private function rejectsNull(QueryException $exception, array $columns): bool
     {
-        $message = strtolower($exception->getMessage());
+        [$sqlState, $code, $text] = $this->driverError($exception);
 
-        if (strpos($message, 'null') === false) {
+        if ($sqlState === '23502') {
+            $pattern = '/\A(?:ERROR:\s+)?null value in column "%s"/'; // PostgreSQL
+        } elseif ($sqlState === '23000' && $code === 1048) {
+            $pattern = '/\AColumn \'%s\' cannot be null\z/'; // MySQL, MariaDB
+        } elseif ($sqlState === '23000' && ($code === 19 || $code === 1299)) {
+            $pattern = '/\ANOT NULL constraint failed: (?:[^\s.]+\.)?%s\z/'; // SQLite
+        } elseif ($sqlState === '23000' && $code === 515) {
+            $pattern = '/\A(?:\[[^\]]*\])*Cannot insert the value NULL into column \'%s\',/'; // SQL Server
+        } else {
             return false;
         }
 
         foreach ($columns as $column) {
-            if (strpos($message, strtolower($column)) !== false) {
+            if (preg_match(sprintf($pattern, preg_quote($column, '/')), $text) === 1) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * The SQLSTATE, driver code and driver text of a query failure.
+     *
+     * @return array{0: string, 1: int|null, 2: string}
+     */
+    private function driverError(QueryException $exception): array
+    {
+        $info = is_array($exception->errorInfo) ? $exception->errorInfo : [];
+        $sqlState = isset($info[0]) && is_string($info[0]) ? $info[0] : (string) $exception->getCode();
+        $code = isset($info[1]) && is_numeric($info[1]) ? (int) $info[1] : null;
+
+        if (isset($info[2]) && is_string($info[2])) {
+            return [$sqlState, $code, $info[2]];
+        }
+
+        // No errorInfo: the driver's own message, without PDO's "SQLSTATE[...]: ...: code " prefix.
+        $previous = $exception->getPrevious();
+        $message = $previous instanceof PDOException ? $previous->getMessage() : '';
+
+        return [$sqlState, $code, (string) preg_replace('/\ASQLSTATE\[\w+\]: [^:]*: (?:\d+ )?/', '', $message)];
     }
 
     /**
@@ -301,7 +340,7 @@ final class ReplicationEngine
     private function registerAfterCommit(object $connection, Closure $callback): void
     {
         if (! method_exists($connection, 'afterCommit')) {
-            throw new RuntimeException('Connection::afterCommit() is not available.');
+            throw new RuntimeException(Messages::get('after_commit_missing'));
         }
 
         $connection->afterCommit($callback);

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\DeepReplicate\RelationRule;
 
 test('a new rule is empty', function () {

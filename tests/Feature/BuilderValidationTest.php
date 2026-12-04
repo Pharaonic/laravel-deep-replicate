@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\DeepReplicate\Concerns\DeepReplicates;
 use Pharaonic\Laravel\DeepReplicate\DeepReplicator;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\BuilderAlreadyExecutedException;

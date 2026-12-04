@@ -44,7 +44,7 @@ final class RelationResolver
             $relation = $model->{$name}();
         } catch (Throwable $exception) {
             throw new InvalidRelationshipPathException(
-                "Relation path [{$path}] cannot be resolved on [{$class}]: calling {$name}() threw ".get_class($exception).'.',
+                Messages::get('relation_threw', ['path' => $path, 'model' => $class, 'method' => $name, 'exception' => get_class($exception)]),
                 0,
                 $exception
             );
@@ -54,7 +54,7 @@ final class RelationResolver
             throw InvalidRelationshipPathException::notARelation(
                 $class,
                 $path,
-                "{$name}() returned ".get_debug_type($relation).', not an Eloquent relation'
+                Messages::get('reason_returned', ['method' => $name, 'type' => get_debug_type($relation)])
             );
         }
 
@@ -66,23 +66,23 @@ final class RelationResolver
         $class = get_class($model);
 
         if (! method_exists($model, $name)) {
-            throw InvalidRelationshipPathException::notARelation($class, $path, "method {$name}() does not exist");
+            throw InvalidRelationshipPathException::notARelation($class, $path, Messages::get('reason_missing_method', ['method' => $name]));
         }
 
         $method = new ReflectionMethod($model, $name);
 
         if (! $method->isPublic() || $method->isStatic() || $method->getNumberOfRequiredParameters() > 0) {
-            throw InvalidRelationshipPathException::notARelation($class, $path, "{$name}() is not a public, non-static method without required parameters");
+            throw InvalidRelationshipPathException::notARelation($class, $path, Messages::get('reason_not_callable', ['method' => $name]));
         }
 
         if ($this->isFrameworkMethod($model, $method)) {
-            throw InvalidRelationshipPathException::notARelation($class, $path, "{$name}() is a framework or package method, not a relation");
+            throw InvalidRelationshipPathException::notARelation($class, $path, Messages::get('reason_framework_method', ['method' => $name]));
         }
 
         $type = $method->getReturnType();
 
         if ($type !== null && ! $this->mayReturnRelation($type)) {
-            throw InvalidRelationshipPathException::notARelation($class, $path, "{$name}() declares a return type that is not an Eloquent relation");
+            throw InvalidRelationshipPathException::notARelation($class, $path, Messages::get('reason_return_type', ['method' => $name]));
         }
     }
 

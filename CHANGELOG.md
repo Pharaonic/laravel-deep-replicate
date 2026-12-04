@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 13.2.0 - Unreleased
+
+### Fixed
+
+- The troubleshooting guide no longer says `afterCommit` never runs in tests using `RefreshDatabase`. The test's transaction does not count, as for Laravel's own after-commit callbacks: the callback runs when the replication commits, or when a transaction the test opens commits. A test using `RefreshDatabase` covers it.
+
 ## 13.1.0 - 2026-12-04
 
 ### Added

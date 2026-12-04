@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\DeepReplicate\Exceptions\ConflictingRelationshipRuleException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\EmptyRelationshipSelectionException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\IncompatibleRelationOptionsException;

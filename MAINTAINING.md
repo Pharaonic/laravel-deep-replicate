@@ -18,9 +18,9 @@ None. The package is Eloquent integration only and has no framework-independent 
 
 Configuration keys (`pharaonic.deep-replicate.*`), publish tags, and registered Blade, Artisan, macro, and validation names are public API.
 
-- The package has no configuration, publishable resources, translations, migrations or routes.
+- The package has no configuration, migrations or routes. Its messages are translations under the `deep-replicate` namespace (`resources/lang/{en,ar}/messages.php`), published with the `pharaonic`, `laravel-deep-replicate`, `pharaonic-translations` and `deep-replicate-translations` tags; the translation keys are public API.
 - Public: `Concerns\DeepReplicates` (`deepReplicate()`, `deepReplicationDefaults()`), `Facades\DeepReplicate` (alias `DeepReplicate`), `DeepReplicator`, `ReplicationBuilder`, `RelationRule`, `ReplicationContext`, `ReplicationPlan`, `ReplicationResult`, `ReplicationMap`, `ReplicationStats`, `PlanningWarning` and every class in `Exceptions\`.
-- Everything under `Engine\` and `Relations\`, and every method marked `@internal`, is internal.
+- Everything under `Engine\`, `Relations\` and `Contracts\`, the `Concerns\CanFetchEagerly` and `Concerns\CanPreserveReusedKeys` traits, and every method marked `@internal`, is internal.
 - A deep replication always needs an explicit copy or reuse selection; model defaults never add paths or change strategies.
 - The trait never defines `replicate()`.
 - Builders are single-use; nothing is kept in static or singleton state between operations.
@@ -34,7 +34,7 @@ Configuration keys (`pharaonic.deep-replicate.*`), publish tags, and registered 
 - A foreign key cycle is broken at its earliest-discovered node. Nullability is not inspected (Laravel 6 has no schema API for it), so a NOT NULL breaking column fails with `UnresolvableForeignKeyCycleException`.
 - The fixtures analysed by PHPStan live in `tests/Fixtures/Analysed`; the other fixtures are not analysed.
 - `tests/Performance` asserts query budgets; `DEEP_REPLICATE_BENCHMARK=10,100,1000,10000` prints the measured numbers.
-- The `databases` workflow runs the suite on MySQL and PostgreSQL; `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` select the engine locally.
+- The build workflow also runs the suite on MySQL 8.0, MariaDB 11 and PostgreSQL 16 (lowest PHP, lowest and highest dependencies) inside its fail-fast test matrix; `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` select the engine locally.
 
 ## Branch notes
 

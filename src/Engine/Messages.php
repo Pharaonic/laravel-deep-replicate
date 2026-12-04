@@ -18,7 +18,7 @@ use Illuminate\Contracts\Translation\Translator;
  */
 final class Messages
 {
-    public const NAMESPACE = 'deep-replicate';
+    public const TRANSLATION_NAMESPACE = 'deep-replicate';
 
     /**
      * @param  array<string, string|int|float>  $replace
@@ -26,7 +26,7 @@ final class Messages
     public static function get(string $key, array $replace = []): string
     {
         $replace = array_map('strval', $replace);
-        $id = self::NAMESPACE.'::messages.'.$key;
+        $id = self::TRANSLATION_NAMESPACE.'::messages.'.$key;
         $container = Container::getInstance();
 
         if ($container->bound('translator')) {

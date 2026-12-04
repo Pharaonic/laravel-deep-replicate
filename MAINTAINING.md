@@ -30,6 +30,7 @@ Configuration keys (`pharaonic.deep-replicate.*`), publish tags, and registered 
 
 - All lines carry the same code, so it uses only APIs present in Laravel 6.20. Newer APIs are feature-detected through a plain `object` parameter (`Connection::afterCommit()`, `uniqueIds()` / `newUniqueId()`), which keeps PHPStan neutral across lines whose framework PHPDoc differs.
 - `afterCommit` inside a caller's transaction needs `Connection::afterCommit()` (Laravel 8+); on 6.x and 7.x it throws `AfterCommitUnavailableException` before writing. That is the only documented behavior difference between lines.
+- Inside a test's `RefreshDatabase` transaction, `afterCommit` goes through `Connection::afterCommit()`, so Laravel's own handling of the test transaction applies; `tests/Feature/RefreshDatabaseTest.php` covers it (on the transaction path, also for in-memory SQLite).
 - Relation handlers match relation classes exactly; subclasses are unsupported until a handler is added deliberately.
 - A foreign key cycle is broken at its earliest-discovered node. Nullability is not inspected (Laravel 6 has no schema API for it), so a NOT NULL breaking column fails with `UnresolvableForeignKeyCycleException`.
 - The fixtures analysed by PHPStan live in `tests/Fixtures/Analysed`; the other fixtures are not analysed.

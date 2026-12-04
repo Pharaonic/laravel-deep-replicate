@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Supports PHP 8.6. The internal `Engine\Messages` constant is renamed from `NAMESPACE`, a class constant name PHP 8.6 deprecates, to `TRANSLATION_NAMESPACE`; the translation namespace stays `deep-replicate`.
 - Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `deep-replicate-development` skill, installed into your coding agent by `php artisan boost:install`. The docs have an AI Ready section.
 
 ### Fixed

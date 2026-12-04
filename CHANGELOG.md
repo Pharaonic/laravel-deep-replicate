@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## 10.2.0 - Unreleased
 
+### Added
+
+- Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `deep-replicate-development` skill, installed into your coding agent by `php artisan boost:install` (Boost 1 on Laravel 10 installs the guideline; the skill is a Boost 2 addition). The docs have an AI Ready section.
+
 ### Fixed
 
 - The troubleshooting guide no longer says `afterCommit` never runs in tests using `RefreshDatabase`. The test's transaction does not count, as for Laravel's own after-commit callbacks: the callback runs when the replication commits, or when a transaction the test opens commits (Laravel 10.26 or later for the latter). A test using `RefreshDatabase` covers it.

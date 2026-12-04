@@ -19,13 +19,13 @@ breadcrumbs:
 card:
   topic: database
   icon: database
-  tags: eloquent replicate clone duplicate copy deep relationships graph pivot
+  tags: eloquent replicate clone duplicate copy deep relationships graph pivot ai-ready laravel-boost
   description: Replicate a chosen Eloquent relationship graph into new persisted records, with explicit copy, reuse and skip rules per relation path, in one transaction.
 
 seo:
   title: "{package.fullName} - Deep Eloquent Model Replication"
   description: "{package.name} is a Laravel package that copies a selected Eloquent relationship graph, pivots included, in one transaction. {package.downloadsShort}+ downloads, {package.license} licensed."
-  keywords: laravel deep replicate, eloquent replicate relationships, clone model with relations, duplicate eloquent model, copy pivot rows
+  keywords: laravel deep replicate, eloquent replicate relationships, clone model with relations, duplicate eloquent model, copy pivot rows, laravel boost, ai ready
   author: Pharaonic
   images:
     - "{package.cover}"

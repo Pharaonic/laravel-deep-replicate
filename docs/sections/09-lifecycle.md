@@ -72,6 +72,8 @@ An exception in any callback before the commit rolls the whole replication back.
 
 When the replication opens the outermost transaction, `afterCommit` runs right after it commits. Inside a transaction you opened, the callbacks wait for your outermost commit and are dropped if you roll back. That needs `Connection::afterCommit()`, which Laravel ships from 8.x. On Laravel 6 and 7, registering `afterCommit` inside your transaction throws `AfterCommitUnavailableException` before anything is written. The callback never runs early.
 
+In a test using `RefreshDatabase`, the transaction the trait opens does not count, as for Laravel's own after-commit callbacks: see [Troubleshooting](#troubleshooting).
+
 :::warning Side effects in callbacks
 A rollback cannot undo mail, HTTP calls, queued jobs or files written by callbacks and observers. Do that work in `afterCommit`, or through an outbox table written inside the transaction.
 :::

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 6.1.1 - Unreleased
+
+### Fixed
+
+- The troubleshooting guide described `afterCommit` in tests using `RefreshDatabase` wrongly: on a file or server database it throws `AfterCommitUnavailableException` (Laravel 6 has no `Connection::afterCommit()`), and on an in-memory SQLite database it runs after the replication commits. It no longer suggests `DatabaseTruncation`, which Laravel 6 does not have.
+
 ## 6.1.0 - 2026-12-04
 
 ### Added

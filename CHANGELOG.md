@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 8.1.1 - Unreleased
+
+### Fixed
+
+- The troubleshooting guide on `afterCommit` in tests using `RefreshDatabase` now says that on an in-memory SQLite database the callback runs after the replication commits; on a file or server database it still never runs on Laravel 8. It no longer suggests `DatabaseTruncation`, which Laravel 8 does not have.
+
 ## 8.1.0 - 2026-12-04
 
 ### Added

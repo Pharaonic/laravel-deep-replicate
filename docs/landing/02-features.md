@@ -23,4 +23,7 @@ items:
   - icon: eye
     title: Read-only dry run
     text: "`dryRun()` reports paths, projected counts and warnings without writing or firing events."
+  - icon: bot
+    title: AI Ready
+    text: "Ships a Laravel Boost guideline and a `deep-replicate-development` skill, so `php artisan boost:install` teaches Claude Code, Cursor, Codex or Copilot the whole API."
 ---

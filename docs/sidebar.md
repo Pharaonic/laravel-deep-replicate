@@ -11,6 +11,7 @@
   - [Lifecycle](#lifecycle)
   - [Transactions and Safety](#transactions-and-safety)
   - [Dry Run and Results](#dry-run-and-results)
+  - [AI Ready](#ai-ready)
 - API Reference
   - [API Reference](#api-reference)
   - [Compatibility](#compatibility)

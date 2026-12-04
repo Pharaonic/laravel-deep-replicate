@@ -32,6 +32,6 @@ You registered `afterCommit` inside your own transaction on Laravel 6 or 7. Repl
 
 The selection forms a foreign key cycle and the column used to break it is `NOT NULL`. Make that column nullable, start from the other model, or do not select both directions.
 
-### afterCommit never runs in my tests
+### afterCommit in tests using RefreshDatabase
 
-`RefreshDatabase` wraps each test in a transaction that never commits. Use `DatabaseMigrations` or `DatabaseTruncation` for tests that depend on `afterCommit`.
+On a file or server database, `RefreshDatabase` wraps each test in a transaction that never commits, so the replication runs inside a transaction and registering `afterCommit` throws `AfterCommitUnavailableException` (see above). An in-memory SQLite database gets no such transaction on Laravel 7, so there `afterCommit` runs right after the replication commits. Use `DatabaseMigrations` for tests that depend on `afterCommit` on another database.

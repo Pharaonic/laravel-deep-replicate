@@ -17,6 +17,16 @@ composer require pharaonic/laravel-deep-replicate
 
 There is no configuration file to publish and no migration to run.
 
+### Translations (optional)
+
+Exception messages are translated in English and Arabic under the `deep-replicate` namespace and follow your application's locale. Publish them to override a message:
+
+```bash title="Terminal" no-line-numbers
+php artisan vendor:publish --tag=deep-replicate-translations
+```
+
+The files land in `resources/lang/vendor/deep-replicate/{locale}/messages.php`. The `pharaonic`, `laravel-deep-replicate` and `pharaonic-translations` tags publish the same files.
+
 ### Add the trait (optional)
 
 The trait adds `deepReplicate()` to a model. The facade and the `DeepReplicator` service work on any model without it.

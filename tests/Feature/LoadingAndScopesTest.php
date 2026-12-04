@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\DeepReplicate\Exceptions\IncompatibleRelationOptionsException;
 use Pharaonic\Laravel\DeepReplicate\Exceptions\MissingLoadedRelationException;
 use Pharaonic\Laravel\DeepReplicate\Facades\DeepReplicate;

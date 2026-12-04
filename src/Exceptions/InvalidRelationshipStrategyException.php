@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Pharaonic\Laravel\DeepReplicate\Exceptions;
 
+use Pharaonic\Laravel\DeepReplicate\Engine\Messages;
+
 final class InvalidRelationshipStrategyException extends DeepReplicationException
 {
     public static function for(string $path, mixed $strategy): self
     {
-        $shown = is_string($strategy) ? "[{$strategy}]" : 'of type ['.get_debug_type($strategy).']';
-
-        return new self("Strategy {$shown} for relation path [{$path}] is invalid. Use \"copy\", \"reuse\" or \"skip\".");
+        return new self(self::message('invalid_strategy', ['shown' => Messages::shown($strategy), 'path' => $path]));
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pharaonic\Laravel\DeepReplicate;
 
 use InvalidArgumentException;
+use Pharaonic\Laravel\DeepReplicate\Engine\Messages;
 
 /**
  * Attribute and event configuration for the copies made at one relation path.
@@ -82,11 +83,11 @@ final class RelationRule
     public function generate(string $attribute, callable $callback): self
     {
         if ($attribute === '') {
-            throw new InvalidArgumentException('generate() expects an attribute name.');
+            throw new InvalidArgumentException(Messages::get('generate_attribute_required'));
         }
 
         if (isset($this->generators[$attribute])) {
-            throw new InvalidArgumentException("A generator for attribute [{$attribute}] is already registered on this path.");
+            throw new InvalidArgumentException(Messages::get('generator_registered', ['attribute' => $attribute]));
         }
 
         $this->generators[$attribute] = $callback;
@@ -257,7 +258,7 @@ final class RelationRule
 
                     foreach (self::arrayOption($value, $key, $where) as $attribute) {
                         if (! is_string($attribute)) {
-                            throw new InvalidArgumentException("deepReplicationDefaults() {$where}.exclude must list attribute names.");
+                            throw new InvalidArgumentException(Messages::get('defaults_exclude', ['where' => $where]));
                         }
 
                         $names[] = $attribute;
@@ -271,7 +272,7 @@ final class RelationRule
 
                     foreach (self::arrayOption($value, $key, $where) as $attribute => $override) {
                         if (! is_string($attribute)) {
-                            throw new InvalidArgumentException("deepReplicationDefaults() {$where}.with must be keyed by attribute name.");
+                            throw new InvalidArgumentException(Messages::get('defaults_with', ['where' => $where]));
                         }
 
                         $overrides[$attribute] = $override;
@@ -283,7 +284,7 @@ final class RelationRule
                 case 'generate':
                     foreach (self::arrayOption($value, $key, $where) as $attribute => $generator) {
                         if (! is_string($attribute) || ! is_callable($generator)) {
-                            throw new InvalidArgumentException("deepReplicationDefaults() {$where}.generate must map attribute names to callables.");
+                            throw new InvalidArgumentException(Messages::get('defaults_generate', ['where' => $where]));
                         }
 
                         $rule->generate($attribute, $generator);
@@ -292,21 +293,21 @@ final class RelationRule
                     break;
                 case 'transform':
                     if (! is_callable($value)) {
-                        throw new InvalidArgumentException("deepReplicationDefaults() {$where}.transform must be a callable.");
+                        throw new InvalidArgumentException(Messages::get('defaults_transform', ['where' => $where]));
                     }
                     $rule->transform($value);
 
                     break;
                 case 'without_events':
                     if (! is_bool($value)) {
-                        throw new InvalidArgumentException("deepReplicationDefaults() {$where}.without_events must be a boolean.");
+                        throw new InvalidArgumentException(Messages::get('defaults_without_events', ['where' => $where]));
                     }
                     $rule->withoutEvents = $value;
 
                     break;
                 case 'preserve_timestamps':
                     if (! is_bool($value)) {
-                        throw new InvalidArgumentException("deepReplicationDefaults() {$where}.preserve_timestamps must be a boolean.");
+                        throw new InvalidArgumentException(Messages::get('defaults_preserve_timestamps', ['where' => $where]));
                     }
                     $rule->preserveTimestamps = $value;
 
@@ -314,9 +315,7 @@ final class RelationRule
                 default:
                     $shown = is_string($key) ? $key : (string) $key;
 
-                    throw new InvalidArgumentException(
-                        "deepReplicationDefaults() {$where} has unknown key [{$shown}]. Allowed: exclude, with, generate, transform, without_events, preserve_timestamps."
-                    );
+                    throw new InvalidArgumentException(Messages::get('defaults_unknown_key', ['where' => $where, 'key' => $shown]));
             }
         }
 
@@ -329,7 +328,7 @@ final class RelationRule
     private static function arrayOption(mixed $value, string $key, string $where): array
     {
         if (! is_array($value)) {
-            throw new InvalidArgumentException("deepReplicationDefaults() {$where}.{$key} must be an array.");
+            throw new InvalidArgumentException(Messages::get('defaults_option_array', ['where' => $where, 'key' => $key]));
         }
 
         return $value;

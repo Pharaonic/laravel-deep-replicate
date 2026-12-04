@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\DeepReplicate\Tests;
 
 use Illuminate\Database\Eloquent\Model;
@@ -49,17 +51,17 @@ abstract class TestCase extends Orchestra
         parent::tearDown();
     }
 
-    protected function getPackageProviders($app)
+    protected function getPackageProviders($app): array
     {
         return [DeepReplicateServiceProvider::class];
     }
 
-    protected function getPackageAliases($app)
+    protected function getPackageAliases($app): array
     {
         return ['DeepReplicate' => DeepReplicate::class];
     }
 
-    protected function getEnvironmentSetUp($app)
+    protected function getEnvironmentSetUp($app): void
     {
         $driver = getenv('DB_CONNECTION') ?: 'sqlite';
 
